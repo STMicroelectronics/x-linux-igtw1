@@ -1,0 +1,12 @@
+[Unit]
+Description= Init CANBus with 1mbps
+After=multi-user.target
+
+[Service]
+Type=exec
+Restart=no
+ExecStart=/usr/bin/canbus_igtw1_init.sh
+
+
+[Install]
+WantedBy=multi-user.target

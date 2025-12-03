@@ -1,0 +1,323 @@
+diff --git a/arch/arm64/boot/dts/st/stm32mp25-pinctrl.dtsi b/arch/arm64/boot/dts/st/stm32mp25-pinctrl.dtsi
+index a6ed7566a..61c4a647e 100644
+--- a/arch/arm64/boot/dts/st/stm32mp25-pinctrl.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp25-pinctrl.dtsi
+@@ -368,6 +368,28 @@ pins {
+ 		};
+ 	};
+ 
++
++	m_can3_pins_b: m-can3-1 {
++		pins1 {
++			pinmux = <STM32_PINMUX('D', 2, AF9)>; /* CAN3_TX */
++			slew-rate = <1>;
++			drive-push-pull;
++			bias-disable;
++		};
++		pins2 {
++			pinmux = <STM32_PINMUX('D', 1, AF9)>; /* CAN3_RX */
++			bias-disable;
++		};
++	};
++
++	m_can3_sleep_pins_b: m-can3-sleep-1 {
++		pins {
++			pinmux = <STM32_PINMUX('D', 2, ANALOG)>, /* CAN3_TX */
++				 <STM32_PINMUX('D', 1, ANALOG)>; /* CAN3_RX */
++		};
++	};
++
++
+ 	mdf_cck0_pins_a: mdf-cck0-0 {
+ 		pins1 {
+ 			pinmux = <STM32_PINMUX('A', 7, AF5)>; /* MDF1_CCK */
+@@ -475,6 +497,12 @@ pins {
+ 		};
+ 	};
+ 
++	i2c_rtc_out2_rmp_pins_a: i2c-rtc-out2-rmp-pins-0 {
++		pins {
++			pinmux = <STM32_PINMUX('Z', 6, ANALOG)>; /* RTC_OUT2_RMP */
++		};
++	};
++
+ 	sai1a_pins_a: sai1a-0 {
+ 		pins1 {
+ 			pinmux = <STM32_PINMUX('D', 9, AF3)>, /* SAI1_SD_A */
+@@ -861,6 +889,7 @@ usart6_pins_a: usart6-0 {
+ 		pins1 {
+ 			pinmux = <STM32_PINMUX('F', 13, AF3)>, /* USART6_TX */
+ 				 <STM32_PINMUX('G', 5, AF3)>;  /* USART6_RTS */
++				 //<STM32_PINMUX('Z', 1, GPIO)>;  /* STMOD_PWR_EN */
+ 			bias-disable;
+ 			drive-push-pull;
+ 			slew-rate = <0>;
+@@ -870,6 +899,15 @@ pins2 {
+ 				 <STM32_PINMUX('F', 15, AF3)>; /* USART6_CTS_NSS */
+ 			bias-pull-up;
+ 		};
++		pins3 {
++			pinmux = <STM32_PINMUX('F', 11, GPIO)>;
++			output-low;
++		};
++		pins4 {
++			pinmux = <STM32_PINMUX('F', 4, GPIO)>;
++			output-low;
++		};
++
+ 	};
+ 
+ 	usart6_idle_pins_a: usart6-idle-0 {
+@@ -948,7 +986,7 @@ pins {
+ 				 <STM32_PINMUX('Z', 3, ANALOG)>; /* I3C4_SDA */
+ 		};
+ 	};
+-
++#if 1
+ 	lpuart1_pins_a: lpuart1-0 {
+ 		pins1 {
+ 			pinmux = <STM32_PINMUX('Z', 7, AF6)>, /* LPUART1_TX */
+@@ -963,6 +1001,57 @@ pins2 {
+ 			bias-pull-up;
+ 		};
+ 	};
++        
++
++#endif
++
++	lpuart1_pins_lk: lpuart1-1 {
++		pins1 {
++			pinmux = <STM32_PINMUX('Z', 7, AF6)>; /* LPUART1_TX / RS485 TX*/
++				// <STM32_PINMUX('Z', 0, GPIO)>; /* LPUART1_RTS/ RS485 DE */
++			bias-disable;
++			drive-push-pull;
++			slew-rate = <0>;
++		};
++		pins2 {
++			pinmux = <STM32_PINMUX('Z', 8, AF6)>; /* LPUART1_RX /RS485 RX */
++				// <STM32_PINMUX('A', 1, GPIO)>; /* LPUART1_CTS_NSS /RS485 RE */
++			bias-pull-up;
++			//bias-disable;
++		};
++	};
++
++	lpuart1_pins_rs485: lpuart1-2 {
++		pins1 {
++			pinmux = <STM32_PINMUX('Z', 7, AF6)>; /* LPUART1_TX / RS485 TX*/
++				// <STM32_PINMUX('Z', 0, GPIO)>; /* LPUART1_RTS/ RS485 DE */
++			bias-disable;
++			drive-push-pull;
++			slew-rate = <0>;
++		};
++		pins2 {
++			pinmux = <STM32_PINMUX('Z', 8, AF6)>; /* LPUART1_RX /RS485 RX */
++				// <STM32_PINMUX('A', 1, AF5)>; /* LPUART1_CTS_NSS /RS485 RE */
++				// <STM32_PINMUX('A', 1, GPIO)>; /* LPUART1_CTS_NSS /RS485 RE */
++			bias-pull-up;
++			//bias-disable;
++		};
++	};
++
++
++
++/* for IOT Gateway Board*/
++#if 0
++        lpuart1_pins: lpuart1_pins {
++		pins1 {
++			pinxmux = <STM32_PINMUX('Z', 7, AF6)>, /* LPUART1_TX */
++				  <STM32_PINMUX('Z', 8, AF6)>; /* LPUART1_RX */
++			bias-disable;
++			drive-push-pull;
++			slew-rate = <0>;
++		};
++	};
++#endif
+ 
+ 	lpuart1_idle_pins_a: lpuart1-idle-0 {
+ 		pins1 {
+diff --git a/arch/arm64/boot/dts/st/stm32mp257f-dk.dts b/arch/arm64/boot/dts/st/stm32mp257f-dk.dts
+index 76dbcfbc9..b536cf683 100644
+--- a/arch/arm64/boot/dts/st/stm32mp257f-dk.dts
++++ b/arch/arm64/boot/dts/st/stm32mp257f-dk.dts
+@@ -24,6 +24,7 @@ aliases {
+ 		serial0 = &usart2;
+ 		serial1 = &usart6;
+ 		serial2 = &usart1;
++		serial3 = &lpuart1;
+ 		ethernet0 = &eth1;
+ 	};
+ 
+@@ -496,12 +497,70 @@ &i2c8 {
+ 	i2c-scl-rising-time-ns = <185>;
+ 	i2c-scl-falling-time-ns = <20>;
+ 	clock-frequency = <100000>;
+-	status = "disabled";
++	status = "okay";
+ 	/* spare dmas for other usage */
+ 	/delete-property/dmas;
+ 	/delete-property/dma-names;
++
++	rtc_i2c: rtc@68 {
++		compatible = "st,m41t83";
++		reg = <0x68>;
++		status = "okay";
++		interrupt-parent = <&gpioz>;
++		interrupts = <6 IRQ_TYPE_LEVEL_LOW>;
++   	        //st,alarm = <RTC_OUT1>;
++	        //pinctrl-0 = <&i2c_rtc_out2_rmp_pins_a>;
++	        //pinctrl-names = "default";
++		wakeup-source;
++		clock {
++	          compatible = "fixed-clock";
++        	  #clock-cells = <0>;
++	          clock-frequency = <32768>;
++         };
++		//#clock-cells = <1>;
++	//	clock-frequency = <32678>;
++	//	clock-output-names = "rtcosc";
++	};
++
++};
++
++&m_can3 {
++	pinctrl-names = "default", "sleep";
++	pinctrl-0 = <&m_can3_pins_b>;
++	pinctrl-1 = <&m_can3_sleep_pins_b>;
++	status = "okay";
++};
++
++#if 0 //RS232
++&lpuart1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&lpuart1_pins_lk>;
++	/delete-property/dmas;
++	/delete-property/dma-names;
++//	linux,rs485-enabled-at-boot-time;
++	status = "okay"; //LK todo 
++//	rs485-rts-gpios = <gpio0 1 GPIO_ACTIVE_HIGH>;
++	//pinctrl-0 = <&lpuart1_pins &lpuart1_rs485_pin_de &lpuart_rs485_pin_re>;
++	//rs485-rts-active-high;
++};
++
++#else //RS485
++
++&lpuart1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&lpuart1_pins_rs485>;
++	/delete-property/dmas;
++	/delete-property/dma-names;
++	status = "okay"; //LK todo 
++	uart-has-rtscts;
++	linux,rs485-enabled-at-boot-time;
++	rs485-rts-active-high;
++	rs485-rts-delay-ns = <800 300>;
+ };
+ 
++
++#endif
++
+ &i2s2 {
+ 	pinctrl-names = "default", "sleep";
+ 	pinctrl-0 = <&i2s2_pins_b>;
+@@ -839,8 +898,10 @@ &usart6 {
+ 	pinctrl-0 = <&usart6_pins_a>;
+ 	pinctrl-1 = <&usart6_idle_pins_a>;
+ 	pinctrl-2 = <&usart6_sleep_pins_a>;
++	/delete-property/dmas;
++	/delete-property/dma-names;
+ 	uart-has-rtscts;
+-	status = "disabled";
++	status = "okay";
+ };
+ 
+ &usb2_phy1 {
+diff --git a/drivers/rtc/interface.c b/drivers/rtc/interface.c
+index 0b23706d9..e7ef0cba9 100644
+--- a/drivers/rtc/interface.c
++++ b/drivers/rtc/interface.c
+@@ -527,6 +527,7 @@ int rtc_alarm_irq_enable(struct rtc_device *rtc, unsigned int enabled)
+ {
+ 	int err;
+ 
++	dev_warn(&rtc->dev, "%s\n",__func__);
+ 	err = mutex_lock_interruptible(&rtc->ops_lock);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/rtc/rtc-m41t80.c b/drivers/rtc/rtc-m41t80.c
+index 866489ad5..91742d9b1 100644
+--- a/drivers/rtc/rtc-m41t80.c
++++ b/drivers/rtc/rtc-m41t80.c
+@@ -297,6 +297,7 @@ static int m41t80_alarm_irq_enable(struct device *dev, unsigned int enabled)
+ 	struct i2c_client *client = to_i2c_client(dev);
+ 	int flags, retval;
+ 
++	dev_info(dev, "%s\n",__func__);
+ 	flags = i2c_smbus_read_byte_data(client, M41T80_REG_ALARM_MON);
+ 	if (flags < 0)
+ 		return flags;
+@@ -320,6 +321,7 @@ static int m41t80_set_alarm(struct device *dev, struct rtc_wkalrm *alrm)
+ 	u8 alarmvals[5];
+ 	int ret, err;
+ 
++	dev_info(dev, "%s\n",__func__);
+ 	alarmvals[0] = bin2bcd(alrm->time.tm_mon + 1);
+ 	alarmvals[1] = bin2bcd(alrm->time.tm_mday);
+ 	alarmvals[2] = bin2bcd(alrm->time.tm_hour);
+@@ -375,6 +377,7 @@ static int m41t80_read_alarm(struct device *dev, struct rtc_wkalrm *alrm)
+ 	u8 alarmvals[5];
+ 	int flags, ret;
+ 
++	dev_info(dev, "%s\n",__func__);
+ 	ret = i2c_smbus_read_i2c_block_data(client, M41T80_REG_ALARM_MON,
+ 					    5, alarmvals);
+ 	if (ret != 5)
+@@ -730,9 +733,10 @@ static int wdt_ioctl(struct file *file, unsigned int cmd,
+ 		.firmware_version = 1,
+ 		.identity = "M41T80 WTD"
+ 	};
+-
++	pr_info("LK:%s:");
+ 	switch (cmd) {
+ 	case WDIOC_GETSUPPORT:
++		pr_info("cmd:WDIOC_GETSUPPORT\n");
+ 		return copy_to_user((struct watchdog_info __user *)arg, &ident,
+ 				    sizeof(ident)) ? -EFAULT : 0;
+ 
+@@ -927,7 +931,13 @@ static int m41t80_probe(struct i2c_client *client)
+ 			dev_warn(&client->dev, "unable to request IRQ, alarms disabled\n");
+ 			client->irq = 0;
+ 			wakeup_source = false;
++		} else {
++
++			dev_warn(&client->dev, "request IRQ succesfull M41T80, alarms enabled\n");
+ 		}
++	} else {
++
++			dev_warn(&client->dev, "client->irq<0  M41T80, alarms disabled\n");
+ 	}
+ 	if (client->irq > 0 || wakeup_source)
+ 		device_init_wakeup(&client->dev, true);
+@@ -941,6 +951,23 @@ static int m41t80_probe(struct i2c_client *client)
+ 	if (client->irq <= 0)
+ 		clear_bit(RTC_FEATURE_UPDATE_INTERRUPT, m41t80_data->rtc->features);
+ 
++
++	/* Clear the OF (Oscillator failure) bit, which is 1 on power up */
++	rc = i2c_smbus_read_byte_data(client, M41T80_REG_FLAGS);
++	if (rc < 0) {
++		//dev_warn(&client->dev, "unable to read flags");
++		dev_info(&client->dev, "unable to read M41T80_REG_FLAGS\n");
++	} else if (rc & M41T80_FLAGS_OF) {
++		rc &= ~M41T80_FLAGS_OF;
++		rc = i2c_smbus_write_byte_data(client, M41T80_REG_FLAGS, rc);
++		dev_info(&client->dev, "M41T80_FLAGS_OF cleared\n");
++		if (rc)
++			dev_warn(&client->dev, "unable to clear OF flag");
++	}else{
++
++			dev_info(&client->dev, "M41T80_FLAGS_OF not set\n");
++	}
++
+ 	/* Make sure HT (Halt Update) bit is cleared */
+ 	rc = i2c_smbus_read_byte_data(client, M41T80_REG_ALARM_HOUR);
+ 

@@ -1,0 +1,2066 @@
+[
+    {
+        "id": "dc4aadac7507575d",
+        "type": "tab",
+        "label": "XY-MD02",
+        "disabled": true,
+        "info": "## ",
+        "env": []
+    },
+    {
+        "id": "42ef495176d9b9c7",
+        "type": "tab",
+        "label": "Routines",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2008ec03c0c55340",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "modbusServer1",
+        "type": "modbus-client",
+        "name": "RS485 Modbus",
+        "clienttype": "serial",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": false,
+        "tcpHost": "127.0.0.1",
+        "tcpPort": "502",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttySTM3",
+        "serialType": "RTU",
+        "serialBaudrate": "115200",
+        "serialDatabits": "8",
+        "serialStopbits": "1",
+        "serialParity": "none",
+        "serialConnectionDelay": "100",
+        "serialAsciiResponseStartDelimiter": "",
+        "unit_id": 1,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "7f832d9996928b75",
+        "type": "websocket-client",
+        "path": "ws://192.168.1.7:8989/test",
+        "tls": "",
+        "wholemsg": "false",
+        "hb": "0",
+        "subprotocol": ""
+    },
+    {
+        "id": "7851e72408eb9139",
+        "type": "websocket-listener",
+        "path": "/test",
+        "wholemsg": "false"
+    },
+    {
+        "id": "35d9b9f5ea4a1f4c",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "192.168.1.200",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "sessionExpiry": ""
+    },
+    {
+        "id": "96d4f7bce3a1782f",
+        "type": "ui_tab",
+        "name": "ST Industrial IOT Gateway Reference Solution (STM32MP257F-DK2 , X-STM32MP-IGTW1)",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "de3ad1f3cec3f331",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "7b6c5fd924eae0eb",
+        "type": "ui_group",
+        "name": "Read Data from Modbus Sensor",
+        "tab": "96d4f7bce3a1782f",
+        "order": 1,
+        "disp": true,
+        "width": "11",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "3a99a96b963bcf80",
+        "type": "modbus-client",
+        "name": "THSensor",
+        "clienttype": "simpleser",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "127.0.0.1",
+        "tcpPort": "502",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttySTM3",
+        "serialType": "RTU",
+        "serialBaudrate": "9600",
+        "serialDatabits": "8",
+        "serialStopbits": "1",
+        "serialParity": "none",
+        "serialConnectionDelay": "100",
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": "",
+        "commandDelay": 1,
+        "clientTimeout": 500,
+        "reconnectOnTimeout": false,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "1ff79d59c962b20a",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM15",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "50",
+        "bin": "bin",
+        "out": "time",
+        "addchar": "",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "46c912f2f96406cd",
+        "type": "ui_group",
+        "name": "Current Value",
+        "tab": "",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "fa8d7b07cc8d240f",
+        "type": "can-config",
+        "name": "can0",
+        "socket": "can0",
+        "bus": "",
+        "dbFile": ""
+    },
+    {
+        "id": "fe79ec90b4f71f45",
+        "type": "socketcan-config",
+        "interface": "can0"
+    },
+    {
+        "id": "491871621e642ac1",
+        "type": "ui_group",
+        "name": "Temperature History and LED Status",
+        "tab": "96d4f7bce3a1782f",
+        "order": 2,
+        "disp": true,
+        "width": "11",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "d7853524587495e2",
+        "type": "ui_group",
+        "name": "Switch and LED Status",
+        "tab": "96d4f7bce3a1782f",
+        "order": 3,
+        "disp": true,
+        "width": "7",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "1fb491dee29b5829",
+        "type": "canconfig",
+        "channel": "can0",
+        "bitrate": "100000"
+    },
+    {
+        "id": "15cdcd0337b24ec3",
+        "type": "socketcan-config",
+        "interface": "vcan0"
+    },
+    {
+        "id": "232da9cd5058baff",
+        "type": "ui_spacer",
+        "z": "2008ec03c0c55340",
+        "name": "spacer",
+        "group": "491871621e642ac1",
+        "order": 8,
+        "width": 11,
+        "height": 1
+    },
+    {
+        "id": "25ee07d28206db72",
+        "type": "ui_spacer",
+        "z": "2008ec03c0c55340",
+        "name": "spacer",
+        "group": "491871621e642ac1",
+        "order": 9,
+        "width": 11,
+        "height": 1
+    },
+    {
+        "id": "ac0f2c823f4e5c1b",
+        "type": "ui_group",
+        "name": "Group 4",
+        "tab": "96d4f7bce3a1782f",
+        "order": 4,
+        "disp": true,
+        "width": 6
+    },
+    {
+        "id": "dec08ea817838555",
+        "type": "modbus-flex-getter",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "logIOActivities": false,
+        "server": "3a99a96b963bcf80",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 630,
+        "y": 160,
+        "wires": [
+            [
+                "8478a0be3958bd4e",
+                "3fd59288f8c61c77",
+                "9a64bf1c60b9fc7d"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "c31376dfa20cbdf6",
+        "type": "inject",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 120,
+        "wires": [
+            [
+                "7a67cc60e2e2efc4"
+            ]
+        ]
+    },
+    {
+        "id": "7a67cc60e2e2efc4",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Read T&H",
+        "func": "msg.payload = {\n'fc': 4,\n'unitid': global.get(\"uid\"),\n'address': 1,\n'quantity': 2\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 160,
+        "wires": [
+            [
+                "dec08ea817838555"
+            ]
+        ]
+    },
+    {
+        "id": "98d0d037467e7369",
+        "type": "modbus-flex-getter",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "logIOActivities": false,
+        "server": "3a99a96b963bcf80",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 630,
+        "y": 400,
+        "wires": [
+            [
+                "8478a0be3958bd4e",
+                "9a64bf1c60b9fc7d"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "5f66a3efac2da032",
+        "type": "inject",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 360,
+        "wires": [
+            [
+                "70eccede09fb9f5e"
+            ]
+        ]
+    },
+    {
+        "id": "70eccede09fb9f5e",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Read Cfg registers",
+        "func": "msg.payload = {\n'fc': 3,\n'unitid': global.get(\"uid\"),\n'address': 257,\n'quantity': 4\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 400,
+        "wires": [
+            [
+                "98d0d037467e7369"
+            ]
+        ]
+    },
+    {
+        "id": "21358a519eca23bb",
+        "type": "modbus-flex-getter",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "logIOActivities": false,
+        "server": "3a99a96b963bcf80",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 630,
+        "y": 320,
+        "wires": [
+            [
+                "8478a0be3958bd4e",
+                "6a7c8da65416d5f1",
+                "9a64bf1c60b9fc7d"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "25c686ebdf242fec",
+        "type": "inject",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 280,
+        "wires": [
+            [
+                "6d258ca530def634"
+            ]
+        ]
+    },
+    {
+        "id": "6d258ca530def634",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Read H",
+        "func": "msg.payload = {\n'fc': 4,\n'unitid': global.get(\"uid\"),\n'address': 2,\n'quantity': 1\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 320,
+        "wires": [
+            [
+                "21358a519eca23bb"
+            ]
+        ]
+    },
+    {
+        "id": "4f993b78670e52d9",
+        "type": "modbus-flex-write",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "server": "3a99a96b963bcf80",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 510,
+        "y": 660,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "152bc42e2f8e2387",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Write Address",
+        "func": "msg.payload = {\n'value': global.get(\"newuid\"),\n'fc': 6,\n'unitid': global.get(\"uid\"),\n'address': 257,\n'quantity': 1\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 660,
+        "wires": [
+            [
+                "4f993b78670e52d9"
+            ]
+        ]
+    },
+    {
+        "id": "ec751ef58360fef2",
+        "type": "modbus-flex-getter",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "logIOActivities": false,
+        "server": "3a99a96b963bcf80",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 630,
+        "y": 240,
+        "wires": [
+            [
+                "8478a0be3958bd4e",
+                "95d885a2ed82423f",
+                "9a64bf1c60b9fc7d"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "8292765f4cab8623",
+        "type": "inject",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 200,
+        "wires": [
+            [
+                "205accbb3a6ff3ba"
+            ]
+        ]
+    },
+    {
+        "id": "205accbb3a6ff3ba",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Read T",
+        "func": "msg.payload = {\n'fc': 4,\n'unitid': global.get(\"uid\"),\n'address': 1,\n'quantity': 1\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 240,
+        "wires": [
+            [
+                "ec751ef58360fef2"
+            ]
+        ]
+    },
+    {
+        "id": "88335503ed3b6930",
+        "type": "ui_text",
+        "z": "dc4aadac7507575d",
+        "group": "46c912f2f96406cd",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Slave Answer",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1040,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "8478a0be3958bd4e",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Parse",
+        "func": "msg.payload = msg.payload.map(i =>i.toString()).join(\" \");\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 520,
+        "wires": [
+            [
+                "88335503ed3b6930"
+            ]
+        ]
+    },
+    {
+        "id": "476ec402a1e228fe",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Set Uid",
+        "func": "global.set(\"uid\",msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8023ae1148d55d90",
+        "type": "ui_text_input",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "label": "",
+        "tooltip": "",
+        "group": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "mode": "number",
+        "delay": 300,
+        "topic": "topic",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "msg",
+        "x": 130,
+        "y": 500,
+        "wires": [
+            [
+                "476ec402a1e228fe"
+            ]
+        ]
+    },
+    {
+        "id": "565c58e8434b3e0a",
+        "type": "ui_button",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "group": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Update Address",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 120,
+        "y": 660,
+        "wires": [
+            [
+                "152bc42e2f8e2387"
+            ]
+        ]
+    },
+    {
+        "id": "75f545a0f2aa7cf0",
+        "type": "ui_text_input",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "label": "",
+        "tooltip": "",
+        "group": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "mode": "number",
+        "delay": 300,
+        "topic": "topic",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "msg",
+        "x": 130,
+        "y": 540,
+        "wires": [
+            [
+                "5d768e015e90d9c0"
+            ]
+        ]
+    },
+    {
+        "id": "5d768e015e90d9c0",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Set New Uid",
+        "func": "global.set(\"newuid\",msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 290,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ecc84451107fa60a",
+        "type": "ui_gauge",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "group": "46c912f2f96406cd",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Temperature",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "60",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1050,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "95d885a2ed82423f",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Scale",
+        "func": "msg.payload = msg.payload/10;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 910,
+        "y": 240,
+        "wires": [
+            [
+                "ecc84451107fa60a"
+            ]
+        ]
+    },
+    {
+        "id": "6cfb40568d262fe9",
+        "type": "ui_gauge",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "group": "46c912f2f96406cd",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1040,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "6a7c8da65416d5f1",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Scale",
+        "func": "msg.payload = msg.payload/10;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 910,
+        "y": 300,
+        "wires": [
+            [
+                "6cfb40568d262fe9"
+            ]
+        ]
+    },
+    {
+        "id": "3fd59288f8c61c77",
+        "type": "function",
+        "z": "dc4aadac7507575d",
+        "name": "Get T&H",
+        "func": "msg.temp = msg.payload[0];\nmsg.hum = msg.payload[1];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 120,
+        "wires": [
+            [
+                "1d12b30992941f2c",
+                "5f0c06e8361f3dcd"
+            ]
+        ]
+    },
+    {
+        "id": "1d12b30992941f2c",
+        "type": "change",
+        "z": "dc4aadac7507575d",
+        "name": "GetT",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "temp",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 990,
+        "y": 100,
+        "wires": [
+            [
+                "95d885a2ed82423f"
+            ]
+        ]
+    },
+    {
+        "id": "5f0c06e8361f3dcd",
+        "type": "change",
+        "z": "dc4aadac7507575d",
+        "name": "GetH",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "hum",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 990,
+        "y": 160,
+        "wires": [
+            [
+                "6a7c8da65416d5f1"
+            ]
+        ]
+    },
+    {
+        "id": "9a64bf1c60b9fc7d",
+        "type": "debug",
+        "z": "dc4aadac7507575d",
+        "name": "debug 13",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "289b89a7abe9b10c",
+        "type": "inject",
+        "z": "dc4aadac7507575d",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1",
+        "payloadType": "num",
+        "x": 90,
+        "y": 600,
+        "wires": [
+            [
+                "8023ae1148d55d90",
+                "75f545a0f2aa7cf0"
+            ]
+        ]
+    },
+    {
+        "id": "8cf7ab3028638cda",
+        "type": "comment",
+        "z": "dc4aadac7507575d",
+        "name": "General Description",
+        "info": "XY-MD02 Address map\n\nAll registers are 2 bytes long.\n\nInput registers:\n----------------\n0x0001: temperature\n0x0002: humidity\n\nKeep register:\n--------------\n0x0101: Device Modbus Address\n0x0102: Baud rate\n0x0103: Temperature Correction\n0x0104: Humidity correction",
+        "x": 190,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "3d70464a93c1607f",
+        "type": "function",
+        "z": "42ef495176d9b9c7",
+        "name": "Start",
+        "func": "let uid = msg.payload;\n\nglobal.set(\"uid\",uid);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 250,
+        "y": 160,
+        "wires": [
+            [
+                "a1c2dd9c50379320"
+            ]
+        ]
+    },
+    {
+        "id": "58a6282d9387e299",
+        "type": "delay",
+        "z": "42ef495176d9b9c7",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "1",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 600,
+        "y": 220,
+        "wires": [
+            [
+                "5848766b948fa358"
+            ]
+        ]
+    },
+    {
+        "id": "a1c2dd9c50379320",
+        "type": "function",
+        "z": "42ef495176d9b9c7",
+        "name": "Read T&H",
+        "func": "msg.payload = {\n'fc': 4,\n'unitid': global.get(\"uid\"),\n'address': 1,\n'quantity': 2\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 160,
+        "wires": [
+            [
+                "901c5f028123ae28",
+                "58a6282d9387e299"
+            ]
+        ]
+    },
+    {
+        "id": "b3c9f34d83a61340",
+        "type": "inject",
+        "z": "42ef495176d9b9c7",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1",
+        "payloadType": "num",
+        "x": 110,
+        "y": 160,
+        "wires": [
+            [
+                "3d70464a93c1607f"
+            ]
+        ]
+    },
+    {
+        "id": "901c5f028123ae28",
+        "type": "modbus-flex-getter",
+        "z": "42ef495176d9b9c7",
+        "name": "",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "logIOActivities": false,
+        "server": "3a99a96b963bcf80",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 630,
+        "y": 160,
+        "wires": [
+            [
+                "d12ef8cf7d2f869c"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "f332d5b30edb8550",
+        "type": "debug",
+        "z": "42ef495176d9b9c7",
+        "name": "debug 12",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 960,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "5848766b948fa358",
+        "type": "function",
+        "z": "42ef495176d9b9c7",
+        "name": "Increment",
+        "func": "msg.payload = msg.payload.unitid + 1;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 220,
+        "wires": [
+            [
+                "3d70464a93c1607f"
+            ]
+        ]
+    },
+    {
+        "id": "d12ef8cf7d2f869c",
+        "type": "function",
+        "z": "42ef495176d9b9c7",
+        "name": "UnitID",
+        "func": "msg.payload = global.get(\"uid\");\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 160,
+        "wires": [
+            [
+                "f332d5b30edb8550"
+            ]
+        ]
+    },
+    {
+        "id": "38d64bb7a9781138",
+        "type": "comment",
+        "z": "42ef495176d9b9c7",
+        "name": "Address Discovery",
+        "info": "Routine for address discovery. Very useful if you have set the sensor address without noting it down (happened to me).\n\nStill in development.",
+        "x": 130,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "79efd3288560cdce",
+        "type": "inject",
+        "z": "2008ec03c0c55340",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 180,
+        "wires": [
+            [
+                "cfc63e7a68c5fc40",
+                "8fc72e1b2488b02a"
+            ]
+        ]
+    },
+    {
+        "id": "cfc63e7a68c5fc40",
+        "type": "exec",
+        "z": "2008ec03c0c55340",
+        "command": "killall -9 modbus_util_rt > /dev/null ; modbus_util_rt | grep \"Temp\\|RH\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "Modbus_Util",
+        "x": 290,
+        "y": 240,
+        "wires": [
+            [
+                "0f0995c89dc57f0e",
+                "a874aa3c4a063e2c",
+                "b59b31642c6c2b7c",
+                "d05d7ef445cb7ab4"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "0f0995c89dc57f0e",
+        "type": "function",
+        "z": "2008ec03c0c55340",
+        "name": "function 1",
+        "func": "// Log the input for debugging\n//node.warn(\"Input: \" + msg.payload);\nlet str = msg.payload; \n// Try to match a number inside square brackets\nlet match = str.match(/$\\s*(\\d+)\\s*Celcius$/i);\nif (match && match[1]) {\n    msg.payload = parseInt(match[1], 10);\n    } else {\n        // Try a more general match: any number in brackets\n        match = str.match(/$\\s*(\\d+)\\s*\\w*$/);\n        if (match && match[1]) {\n            msg.payload = parseInt(match[1], 10);\n            } else {\n            // Try to match any number in the string\n            match = str.match(/(\\d+)/);\n            if (match && match[1]) {\n                msg.payload = parseInt(match[1], 10);\n            } else {\n                msg.payload = null;\n                }\n            }\n        }\n    return msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 240,
+        "wires": [
+            [
+                "29df6c53e60ec863",
+                "25474f704ccce4ca",
+                "83faecb773629832",
+                "53babb33022da2c9",
+                "10b6ff3c3a66d142"
+            ]
+        ]
+    },
+    {
+        "id": "a874aa3c4a063e2c",
+        "type": "debug",
+        "z": "2008ec03c0c55340",
+        "d": true,
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "29df6c53e60ec863",
+        "type": "debug",
+        "z": "2008ec03c0c55340",
+        "d": true,
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "25474f704ccce4ca",
+        "type": "ui_gauge",
+        "z": "2008ec03c0c55340",
+        "name": "Temperature_value",
+        "group": "7b6c5fd924eae0eb",
+        "order": 2,
+        "width": 11,
+        "height": 6,
+        "gtype": "gage",
+        "title": "",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "60",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 690,
+        "y": 200,
+        "wires": [],
+        "inputLabels": [
+            "temp value"
+        ]
+    },
+    {
+        "id": "82ca91b086ce3a0f",
+        "type": "ui_button",
+        "z": "2008ec03c0c55340",
+        "d": true,
+        "name": "",
+        "group": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Start Read Temperature",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 130,
+        "y": 340,
+        "wires": [
+            [
+                "cfc63e7a68c5fc40"
+            ]
+        ]
+    },
+    {
+        "id": "83faecb773629832",
+        "type": "delay",
+        "z": "2008ec03c0c55340",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "100",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 530,
+        "y": 340,
+        "wires": [
+            [
+                "4536a0e3004ba76a"
+            ]
+        ]
+    },
+    {
+        "id": "4536a0e3004ba76a",
+        "type": "function",
+        "z": "2008ec03c0c55340",
+        "name": "Increment",
+        "func": "msg.payload = msg.payload.unitid + 1;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 340,
+        "wires": [
+            [
+                "cfc63e7a68c5fc40"
+            ]
+        ]
+    },
+    {
+        "id": "53babb33022da2c9",
+        "type": "switch",
+        "z": "2008ec03c0c55340",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "lt",
+                "v": "16",
+                "vt": "str"
+            },
+            {
+                "t": "gte",
+                "v": "16",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 830,
+        "y": 280,
+        "wires": [
+            [
+                "e01d256a41f0f899"
+            ],
+            [
+                "5938f4b0c9a32163"
+            ]
+        ]
+    },
+    {
+        "id": "e01d256a41f0f899",
+        "type": "exec",
+        "z": "2008ec03c0c55340",
+        "command": "echo \"cansend can0 B0#0000000000000000\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "QA0 Low: B0 Ident and lastbyte 0",
+        "x": 1120,
+        "y": 320,
+        "wires": [
+            [],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "5938f4b0c9a32163",
+        "type": "exec",
+        "z": "2008ec03c0c55340",
+        "command": "echo \"cansend can0 B0#0000000000000001\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "QA0 High: B0 Ident and lastbyte 1",
+        "x": 1120,
+        "y": 400,
+        "wires": [
+            [],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "10b6ff3c3a66d142",
+        "type": "function",
+        "z": "2008ec03c0c55340",
+        "name": "save temp value for UI",
+        "func": "// Get previous counts from context, or initialize\nlet counts = context.get('counts') || { bin1: 0, bin2: 0, bin3: 0, bin4: 0, total: 0 };\n\nlet temp = Number(msg.payload);\n\nif (!isNaN(temp)) {\n    // Increment the appropriate bin\n    if ( temp < 15) {\n        counts.bin1 += 1;\n    } else if (temp >= 15 && temp <= 20) {\n        counts.bin2 += 1;\n    } else if (temp > 20 && temp <= 24) {\n        counts.bin3 += 1;\n    } else if (temp > 24) {\n        counts.bin4 += 1;\n    }\n    counts.total += 1;\n}\n\n// Calculate percentages\nlet percent1 = counts.total ? Math.round(100 * counts.bin1 / counts.total) : 0;\nlet percent2 = counts.total ? Math.round(100 * counts.bin2 / counts.total) : 0;\nlet percent3 = counts.total ? Math.round(100 * counts.bin3 / counts.total) : 0;\nlet percent4 = counts.total ? Math.round(100 * counts.bin4 / counts.total) : 0;\n\n// Save updated counts\ncontext.set('counts', counts);\n\n// Prepare data for chart node\nmsg.payload = [\n    { \"series\": [\"Temp %\"], \"data\": [[percent1, percent2, percent3, percent4]], \"labels\": [\"<15°C\", \"15-20°C\", \"21-24°C\", \">24°C\"] }\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 240,
+        "wires": [
+            [
+                "14956bf513c395cf"
+            ]
+        ]
+    },
+    {
+        "id": "14956bf513c395cf",
+        "type": "ui_chart",
+        "z": "2008ec03c0c55340",
+        "name": "",
+        "group": "491871621e642ac1",
+        "order": 2,
+        "width": 11,
+        "height": 6,
+        "label": "",
+        "chartType": "bar",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#177b0a",
+            "#1dcd3b",
+            "#f3c258",
+            "#d62728",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1050,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b30693af873fefda",
+        "type": "socketcan-out",
+        "z": "2008ec03c0c55340",
+        "name": "socketcan-out",
+        "config": "fe79ec90b4f71f45",
+        "x": 210,
+        "y": 600,
+        "wires": [
+            [
+                "a2c30d143f541512",
+                "9b1cdcd7c469c766"
+            ]
+        ]
+    },
+    {
+        "id": "a2c30d143f541512",
+        "type": "debug",
+        "z": "2008ec03c0c55340",
+        "d": true,
+        "name": "CANBUS data",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "9b1cdcd7c469c766",
+        "type": "function",
+        "z": "2008ec03c0c55340",
+        "name": "function 2",
+        "func": "// Log the input for debugging\n//node.warn(\"Input: \" + msg.payload);\nlet canData = msg.payload; \nlet parsedData = {\n    id: canData.canid,          // CAN ID\n    data: canData.data,      // Data bytes (array)\n    ext: canData.ext,        // Extended frame flag\n    rtr: canData.rtr,        // Remote transmission request flag\n    dlc: canData.dlc         // Data length code\n};\nlet canid = canData.canid;\nlet dataArray = canData.data || [];\nlet dataHex= dataArray.map(b=>b.toString(16).padStart(2,'0')).join('');\n\nmsg.dataHex=dataHex;\nmsg.canid=canid;\nlet lastByte = dataArray[dataArray.length - 1];\nif(lastByte == 1){\n    msg.payload = true;\n}else{\n    msg.payload = false;\n}\nif(canid == 0xA0){\n    msg.topic = \"A0 Latest value\";\n    return [msg,null];\n}else if (canid == 0xA1){\n    msg.topic = \"A1 Latest value\";\n    msg.dataHex=dataArray[7];\n    return [null,msg];\n}",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 560,
+        "wires": [
+            [
+                "f8e64c266ed6103a",
+                "1964b1e71cddf88b",
+                "b60bf2afafe805ae"
+            ],
+            [
+                "732c345c760b0b6c",
+                "27a6cb483481d255",
+                "512a7973bb5abf95"
+            ]
+        ]
+    },
+    {
+        "id": "f8e64c266ed6103a",
+        "type": "debug",
+        "z": "2008ec03c0c55340",
+        "d": true,
+        "name": "Debug A0",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "732c345c760b0b6c",
+        "type": "debug",
+        "z": "2008ec03c0c55340",
+        "d": true,
+        "name": "debug A1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "27a6cb483481d255",
+        "type": "ui_led2",
+        "z": "2008ec03c0c55340",
+        "order": 6,
+        "group": "491871621e642ac1",
+        "width": 0,
+        "height": 0,
+        "label": "Switch A1",
+        "property": "payload",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Switch A1",
+        "x": 1400,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "1964b1e71cddf88b",
+        "type": "ui_led2",
+        "z": "2008ec03c0c55340",
+        "order": 4,
+        "group": "491871621e642ac1",
+        "width": 11,
+        "height": 1,
+        "label": "Switch A0",
+        "property": "payload",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Switch A0",
+        "x": 1400,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "b60bf2afafe805ae",
+        "type": "ui_led2",
+        "z": "2008ec03c0c55340",
+        "order": 5,
+        "group": "491871621e642ac1",
+        "width": 0,
+        "height": 0,
+        "label": "LED 0 State",
+        "property": "payload",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "LED  0 State",
+        "x": 1410,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "512a7973bb5abf95",
+        "type": "ui_led2",
+        "z": "2008ec03c0c55340",
+        "order": 7,
+        "group": "491871621e642ac1",
+        "width": 0,
+        "height": 0,
+        "label": "LED 1 State",
+        "property": "payload",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "LED 1 State",
+        "x": 1410,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "8fc72e1b2488b02a",
+        "type": "function",
+        "z": "2008ec03c0c55340",
+        "name": "getPortValues",
+        "func": "\n// Code added here will be run once\n// whenever the node is started.\n// Define the CAN message\nmsg.topic = \"273\";\nmsg.payload = [0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 460,
+        "wires": [
+            [
+                "ed4a5d11c27e290d",
+                "1b5ebf2ec3a86df7"
+            ]
+        ]
+    },
+    {
+        "id": "ed4a5d11c27e290d",
+        "type": "debug",
+        "z": "2008ec03c0c55340",
+        "d": true,
+        "name": "request_candata",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "1b5ebf2ec3a86df7",
+        "type": "cansend",
+        "z": "2008ec03c0c55340",
+        "config": "1fb491dee29b5829",
+        "canid": "273",
+        "payload": "012345678",
+        "x": 490,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "b59b31642c6c2b7c",
+        "type": "function",
+        "z": "2008ec03c0c55340",
+        "name": "extract RH",
+        "func": "// Ensure payload is a string\nlet payload = String(msg.payload); \n// Split into lines\nlet lines = payload.split('\\n');\n// Initialize RH value\nlet rh = null;\n// Loop through lines to find the one with 'RH'\nfor (let line of lines) {\n      if (line.includes('RH')) {\n            // Extract the number before 'RH' using regex\n            let match = line.match(/(\\d+)\\s*RH/);\n            if (match && match[1]) {\n                  rh = parseInt(match[1], 10);\n                   break; \n                   // Stop after finding the first match\n             }\n      } \n} // Set the result\nmsg.rh = rh;\nmsg.payload = rh;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 160,
+        "wires": [
+            [
+                "71e14d8a6e459985",
+                "812ae71f08eb7b43"
+            ]
+        ]
+    },
+    {
+        "id": "71e14d8a6e459985",
+        "type": "ui_gauge",
+        "z": "2008ec03c0c55340",
+        "name": "Humidity_value",
+        "group": "7b6c5fd924eae0eb",
+        "order": 4,
+        "width": 11,
+        "height": 6,
+        "gtype": "gage",
+        "title": "",
+        "label": "%RH",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#dbeaf0",
+            "#80b3db",
+            "#3a9fcb"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 780,
+        "y": 120,
+        "wires": [],
+        "inputLabels": [
+            "temp value"
+        ]
+    },
+    {
+        "id": "812ae71f08eb7b43",
+        "type": "debug",
+        "z": "2008ec03c0c55340",
+        "d": true,
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 830,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "d05d7ef445cb7ab4",
+        "type": "debug",
+        "z": "2008ec03c0c55340",
+        "d": true,
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 330,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "158119eaad58a43a",
+        "type": "ui_text",
+        "z": "2008ec03c0c55340",
+        "group": "491871621e642ac1",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Input Switch ,Output LED Status from PLC via CAN bus",
+        "format": "",
+        "layout": "row-center",
+        "className": "",
+        "style": true,
+        "font": "Arial Black,Arial Black,Gadget,sans-serif",
+        "fontSize": "18",
+        "color": "#000000",
+        "x": 1190,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "06668631c7844018",
+        "type": "ui_text",
+        "z": "2008ec03c0c55340",
+        "group": "7b6c5fd924eae0eb",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Temperature",
+        "format": "",
+        "layout": "row-center",
+        "className": "",
+        "style": true,
+        "font": "Arial Black,Arial Black,Gadget,sans-serif",
+        "fontSize": "18",
+        "color": "#000000",
+        "x": 1050,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "87d70a514bd3c69d",
+        "type": "ui_text",
+        "z": "2008ec03c0c55340",
+        "group": "7b6c5fd924eae0eb",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Humidity",
+        "format": "",
+        "layout": "row-center",
+        "className": "",
+        "style": true,
+        "font": "Arial Black,Arial Black,Gadget,sans-serif",
+        "fontSize": "18",
+        "color": "#000000",
+        "x": 1040,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "27a1cbd4332a2c92",
+        "type": "ui_text",
+        "z": "2008ec03c0c55340",
+        "group": "491871621e642ac1",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Temperature Histogram",
+        "format": "",
+        "layout": "row-center",
+        "className": "",
+        "style": true,
+        "font": "Arial Black,Arial Black,Gadget,sans-serif",
+        "fontSize": "18",
+        "color": "#000000",
+        "x": 1090,
+        "y": 120,
+        "wires": []
+    }
+]

@@ -1,0 +1,13 @@
+IMAGE_INSTALL:append = " cmake  \
+openssh openssh-sftp-server \
+qtbase \
+qtdeclarative \
+python3-pytest \
+qtimageformats qtmultimedia \
+python3-pytest-qt \
+qtserialport "
+
+IMAGE_FEATURES:remove = "ssh-server-dropbear"
+
+IMAGE_INSTALL:append = " packagegroup-core-ssh-openssh openssh-sftp-server python3-pyqt6 "
+IMAGE_INSTALL:append = " v4l-utils can-utils net-tools util-linux igtw1 node-red "
