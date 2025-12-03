@@ -1,5 +1,8 @@
 # X-LINUX-IGTW1 V1.0.0 Linux Package
 
+![latest tag](https://img.shields.io/github/v/tag/STMicroelectronics/x-linux-igtw1.svg?color=brightgreen)
+ 
+
 ### 1. **Introduction**
 
 > The **X-LINUX-IGTW1** is a Linux-based expansion software package designed for industrial application development on STM32MP and other microprocessor platforms. It provides drivers, APIs, and applications tailored for the X-STM32MP-IGTW1 board, which features CAN Bus and RS485 interface along with STSAFE, EEPROM, RS232, RTC, STMOD+. This package serves as a foundational tool for engineers to build industrial solutions.
