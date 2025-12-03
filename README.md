@@ -179,7 +179,7 @@ Follow README_IGTW1_App.md present in package.
 
 ### 9. **License**
 
->Details about the terms and conditions of use for the various components are available in the [LICENSE.md](meta-st-stm32mp-igtw1/LICENSE.md) file.
+>Details about the terms and conditions of use for the various components are available in the [LICENSE.md](LICENSE.md) file.
 
 ### 10. **Release Notes**
 
