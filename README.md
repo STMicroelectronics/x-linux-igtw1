@@ -183,7 +183,7 @@ Follow README_IGTW1_App.md present in package.
 
 ### 10. **Release Notes**
 
->The content and changes included in this release are documented in the [Release Notes](meta-st-stm32mp-igtw1/Release_Notes.md).
+>The content and changes included in this release are documented in the [Release Notes](Release_Notes.md).
 
 ### 11. **Related Information and Documentation**
 
